@@ -29,7 +29,7 @@
                     <form action="{{ route('events.unlike', $event) }}" method="POST" style="display: inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" style="background: red; color: white; border: none; padding: 8px 15px; cursor: pointer;">Ya no me gusta</button>
+                        <button type="submit" style="background: red; color: white; border: none; padding: 8px 15px; cursor: pointer;">No me gusta</button>
                     </form>
                 @else
                     <form action="{{ route('events.like', $event) }}" method="POST" style="display: inline;">
@@ -37,7 +37,6 @@
                         <button type="submit" style="background: green; color: white; border: none; padding: 8px 15px; cursor: pointer;">Me gusta</button>
                     </form>
                 @endif
-                <p><strong>Total de likes: {{ $event->likes->count() }}</strong></p>
             </div>
         @endauth
 

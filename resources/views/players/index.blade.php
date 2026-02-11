@@ -12,7 +12,7 @@
             @if($player->photo)
                 <img class="playerPhoto" src="/storage/{{$player->photo }}" alt="{{$player->name}} ">
             @endif
-            <a href="{{route('players.show', $player)}}" class="playerName"><b>{{$player->name}}</b></a>
+            <a href="{{route('players.show', $player)}}" class="playerName"><b>{{$player->name}} - {{$player->role}}</b></a>
         </div>
     @endforeach
 

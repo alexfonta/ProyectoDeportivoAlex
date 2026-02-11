@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;

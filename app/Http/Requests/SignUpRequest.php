@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -23,17 +28,17 @@ class SignupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string', 'min:5', 'max:20', 'unique:users'],
+            'username' => ['required', 'string', 'min:4', 'max:20', 'unique:users'],
             'name' => ['required', 'string', 'min:2', 'max:255'],
             'email' => ['required', 'email:rfc,dns', 'max:255', 'unique:users'],
-            'password' => ['required', 'confirmed', Password::default()],
+            'password' => ['required', 'confirmed', Password::min(4)],
         ];
     }
     public function messages(): array
     {
         return [
             'username.required' => 'El nombre de usuario es obligatorio.',
-            'username.min' => 'El nombre de usuario debe tener como mínimo 5 caracteres.',
+            'username.min' => 'El nombre de usuario debe tener como mínimo 4 caracteres.',
             'username.max' => 'El nombre de usuario debe tener como máximo 20 caracteres.',
             'username.unique' => 'El nombre de usuario ya existe en el sistema.',
 

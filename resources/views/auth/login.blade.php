@@ -29,9 +29,9 @@
         @csrf
 
         <div class="form-group">
-            <label for="email">Email:</label>
+            <label for="email">Email o Usuario:</label>
             <input
-                type="email"
+                type="text"
                 id="email"
                 name="email"
                 value="{{ old('email') }}"

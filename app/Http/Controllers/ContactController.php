@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;

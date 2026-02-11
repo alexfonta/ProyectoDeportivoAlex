@@ -59,7 +59,7 @@
         <div class="player-actions">
             <a href="{{ route('players.index') }}" class="btn-back">← Volver a la lista</a>
             @auth
-                @if(auth()->user()->role === 'admin')
+                @if(auth()->user()->rol === 'admin')
                     <a href="{{ route('players.edit', $player) }}" class="btn-edit">Editar jugador</a>
                 @endif
             @endauth

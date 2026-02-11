@@ -1,9 +1,17 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EventRequest;
 use App\Models\Event;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class EventController extends Controller
 {
@@ -78,17 +86,13 @@ class EventController extends Controller
 
     public function like(Event $event)
     {
-        $userId = auth()->user()->id;
-        if (!$event->likes->contains($userId)) {
-            $event->likes()->attach($userId);
-        }
+        $event->likes()->toggle(Auth::user()->id);
         return redirect()->back();
     }
 
     public function unlike(Event $event)
     {
-        $userId = auth()->user()->id;
-        $event->likes()->detach($userId);
+        $event->likes()->toggle(Auth::user()->id);
         return redirect()->back();
     }
 }

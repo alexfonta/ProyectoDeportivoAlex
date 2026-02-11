@@ -704,4 +704,45 @@ img#logonav,
     .contact-form .btn-submit {
         width: 100%;
     }
+
+    .players-create-container,
+    .players-edit-container,
+    .events-create-container,
+    .events-edit-container,
+    .users-edit-container {
+        padding: 16px;
+        margin: 16px;
+    }
+}
+
+/* Players and Events Form Styles */
+.players-create-container,
+.players-edit-container,
+.events-create-container,
+.events-edit-container,
+.users-edit-container {
+    max-width: 700px;
+    margin: 24px auto;
+    padding: 24px;
+    background: var(--card);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.players-create-container h1,
+.players-edit-container h1,
+.events-create-container h1,
+.events-edit-container h1,
+.users-edit-container h1 {
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.players-create-container .lead,
+.players-edit-container .lead,
+.events-create-container .lead,
+.events-edit-container .lead {
+    color: #666;
+    margin-bottom: 24px;
+    font-size: 15px;
 }

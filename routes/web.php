@@ -1,7 +1,12 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\DondeEstamosController;
+use App\Http\Controllers\WhereWeAreController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\indexController;
 use App\Http\Controllers\LoginController;
@@ -10,7 +15,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', IndexController::class)->name('index');
-Route::get('/location', [DondeEstamosController::class, 'index'])->name('location');
+Route::get('/location', [WhereWeAreController::class, 'index'])->name('location');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');

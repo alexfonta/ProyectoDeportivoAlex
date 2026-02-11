@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -22,7 +27,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|email',
+            'email' => 'required',
             'password' => 'required|string',
             'remember' => 'nullable|boolean',
         ];
@@ -36,8 +41,7 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'El campo email es obligatorio.',
-            'email.email' => 'El email debe ser válido.',
+            'email.required' => 'El campo email/usuario es obligatorio.',
             'password.required' => 'El campo contraseña es obligatorio.',
         ];
     }

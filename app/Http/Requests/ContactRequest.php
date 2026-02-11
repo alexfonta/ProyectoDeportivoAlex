@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -24,7 +29,7 @@ class ContactRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'message' => 'required|string|max:2000',
+            'message' => 'required|string|max:1000',
         ];
     }
 
@@ -46,7 +51,7 @@ class ContactRequest extends FormRequest
 
             'message.required' => 'El mensaje es obligatorio.',
             'message.string' => 'El mensaje debe ser texto.',
-            'message.max' => 'El mensaje no puede superar los 2000 caracteres.',
+            'message.max' => 'El mensaje no puede superar los 1000 caracteres.',
         ];
     }
 }

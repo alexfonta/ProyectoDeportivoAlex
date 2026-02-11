@@ -1,9 +1,15 @@
 <?php
 
+/**
+ * @author Alex Fonta
+ * @version 1.0
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PlayerRequest;
 use App\Models\Player;
+use Illuminate\Support\Facades\Storage;
 
 class PlayerController extends Controller
 {

@@ -44,7 +44,6 @@
                                     <button type="submit" style="background: green; color: white; border: none; padding: 5px 10px; cursor: pointer;">Me gusta</button>
                                 </form>
                             @endif
-                            <small>({{ $event->likes->count() }} likes)</small>
                         @endauth
                     </div>
                 @endforeach
