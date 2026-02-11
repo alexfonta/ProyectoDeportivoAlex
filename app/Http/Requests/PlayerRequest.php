@@ -21,6 +21,10 @@ class PlayerRequest extends FormRequest
      */
     public function rules(): array
     {
+        $photoRule = $this->isMethod('post')
+            ? 'required|image|max:2048'
+            : 'nullable|image|max:2048';
+
         return [
             'name' => 'min:3|max:15|required',
             'twitter' => 'min:3|max:30|nullable',
@@ -29,7 +33,7 @@ class PlayerRequest extends FormRequest
             'visible' => 'nullable|boolean',
             'age' => 'required|numeric',
             'role' => 'min:3|max:15|required',
-            'photo' => 'required|image|max:2048',
+            'photo' => $photoRule,
         ];
     }
 
@@ -48,6 +52,9 @@ class PlayerRequest extends FormRequest
             'role.min' => 'El rol debe tener como mínimo 3 caracteres',
             'role.max' => 'El rol debe tener como máximo 15 caracteres',
             'role.required' => 'El rol es obligatorio',
+            'photo.required' => 'La foto es obligatoria',
+            'photo.image' => 'La foto debe ser un archivo de imagen',
+            'photo.max' => 'La foto no puede superar 2MB',
         ];
     }
 }

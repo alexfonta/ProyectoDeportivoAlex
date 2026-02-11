@@ -9,9 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    /**
-     * Mostrar formulario de login
-     */
     public function showLogin() {
         if(Auth::check()) {
             return redirect()->route('index');
@@ -19,9 +16,6 @@ class UserController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Procesar login
-     */
     public function login(Request $request) {
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -38,9 +32,6 @@ class UserController extends Controller
         ])->onlyInput('email');
     }
 
-    /**
-     * Mostrar formulario de registro
-     */
     public function showSignup() {
         if(Auth::check()) {
             return redirect()->route('index');
@@ -48,9 +39,6 @@ class UserController extends Controller
         return view('auth.signup');
     }
 
-    /**
-     * Procesar registro
-     */
     public function signup(Request $request) {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -64,7 +52,7 @@ class UserController extends Controller
             'username' => $validated['username'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'rol' => 'member' // Por defecto nuevo usuario es member
+            'rol' => 'member'
         ]);
 
         Auth::login($user);
@@ -72,9 +60,6 @@ class UserController extends Controller
         return redirect()->route('index')->with('success', 'Registro completado correctamente');
     }
 
-    /**
-     * Cerrar sesión
-     */
     public function logout(Request $request) {
         Auth::logout();
         $request->session()->invalidate();
@@ -82,16 +67,10 @@ class UserController extends Controller
         return redirect()->route('index')->with('success', 'Has cerrado sesión correctamente');
     }
 
-    /**
-     * Ver perfil de cuenta
-     */
     public function account() {
         return view('users.account');
     }
 
-    /**
-     * Listar todos los usuarios (solo admin)
-     */
     public function list() {
         if(Auth::check() && Auth::user()->rol == 'admin') {
             $users = User::get();
@@ -100,9 +79,6 @@ class UserController extends Controller
         return redirect()->route('index')->with('error', 'No tienes permisos para acceder a este recurso');
     }
 
-    /**
-     * Mostrar formulario de edición de usuario (solo admin)
-     */
     public function edit(User $user) {
         if(Auth::check() && Auth::user()->rol == 'admin') {
             return view('users.edit', compact('user'));
@@ -110,9 +86,6 @@ class UserController extends Controller
         return redirect()->route('index')->with('error', 'No tienes permisos para acceder a este recurso');
     }
 
-    /**
-     * Actualizar usuario (solo admin)
-     */
     public function update(Request $request, User $user) {
         if(Auth::check() && Auth::user()->rol == 'admin') {
             $validated = $request->validate([
@@ -127,9 +100,6 @@ class UserController extends Controller
         return redirect()->route('index')->with('error', 'No tienes permisos para acceder a este recurso');
     }
 
-    /**
-     * Eliminar usuario (solo admin)
-     */
     public function destroy(User $user) {
         if(Auth::check() && Auth::user()->rol == 'admin') {
             if(Auth::user()->id === $user->id) {

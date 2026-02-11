@@ -5,6 +5,8 @@
         </a>
         <h1 class="nav-brand">TEAM VITALITY</h1>
         <a href="{{route('index')}}" class="nav-link">Inicio</a>
+        <a href="{{route('contact.index')}}" class="nav-link">Contáctanos</a>
+        <a href="{{route('location')}}" class="nav-link">Dónde estamos</a>
 
         @auth
             <a href="{{route('events.index')}}" class="nav-link">Eventos</a>
@@ -14,7 +16,7 @@
             @endif
 
             @if(auth()->user()->rol === 'admin')
-                <a href="{{route('users.list')}}" class="nav-link nav-admin">Usuarios</a>
+                <a href="{{route('contact.list')}}" class="nav-link nav-admin">Mensajes</a>
             @endif
         @endauth
     </div>

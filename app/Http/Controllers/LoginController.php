@@ -2,31 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\SignupRequest;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    /**
-     * Show the signup form
-     */
     public function signupForm()
     {
         return view('auth.signup');
     }
 
-    /**
-     * Register a new user
-     */
-    public function signup(Request $request)
+    public function signup(SignupRequest $request): RedirectResponse
     {
         $user = new User();
-        $user->username = $request->get('username');
-        $user->name = $request->get('name');
-        $user->email = $request->get('email');
-        $user->password = Hash::make($request->get('password'));
+        $user->username = $request->username;
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
         $user->rol = 'member';
         $user->save();
 
@@ -35,38 +32,20 @@ class LoginController extends Controller
         return redirect()->route('events.index');
     }
 
-    /**
-     * Show the login form
-     */
     public function loginForm()
     {
-        if(Auth::viaRemember()) {
-            return 'Bienvenido de nuevo, ' . Auth::user()->name . '!';
-        } else if(Auth::check()) {
-            return redirect()->route('users.account');
+        if (Auth::viaRemember()) {
+            return view('auth.login')->with('message', 'Bienvenido de nuevo');
+        } else if (Auth::check()) {
+            return redirect()->route('account');
         } else {
             return view('auth.login');
         }
     }
 
-    /**
-     * Authenticate user and login
-     */
-    public function login(Request $request)
+    public function login(LoginRequest $request): RedirectResponse
     {
         $credentials = $request->only('email', 'password');
-
-        $errors = [];
-        if (empty($credentials['email'])) {
-            $errors['email'] = 'El campo email es obligatorio.';
-        }
-        if (empty($credentials['password'])) {
-            $errors['password'] = 'El campo contraseña es obligatorio.';
-        }
-
-        if (!empty($errors)) {
-            return back()->withErrors($errors)->onlyInput('email');
-        }
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
@@ -78,12 +57,9 @@ class LoginController extends Controller
         ])->onlyInput('email');
     }
 
-    /**
-     * Logout the authenticated user
-     */
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

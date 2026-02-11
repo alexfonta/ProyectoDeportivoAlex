@@ -52,7 +52,7 @@
 
         <div class="form-group">
             <label for="photo">Foto</label>
-            <input type="file" id="photo" name="photo" class="form-control-file">
+            <input type="file" id="photo" name="photo" class="form-control-file" accept="image/*" required>
             @error('photo') <span class="error-message">{{ $message }}</span> @enderror
         </div>
 

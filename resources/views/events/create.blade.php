@@ -39,12 +39,33 @@
                 @error('description') <span class="error-message">{{ $message }}</span> @enderror
             </div>
 
+            <div class="form-group">
+                <label for="location">Ubicación</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    value="{{ old('location') }}"
+                    class="form-control @error('location') is-invalid @enderror"
+                    placeholder="Dirección o lugar del evento"
+                    required
+                >
+                @error('location') <span class="error-message">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="map">Mapa (iframe de Google Maps)</label>
+                <textarea
+                    id="map"
+                    name="map"
+                    rows="3"
+                    class="form-control @error('map') is-invalid @enderror"
+                    placeholder="Pega aquí el código iframe de Google Maps"
+                >{{ old('map') }}</textarea>
+                @error('map') <span class="error-message">{{ $message }}</span> @enderror
+            </div>
+
             <div class="form-row">
-                <div class="form-group col">
-                    <label for="location">Ubicación</label>
-                    <input type="text" id="location" name="location" value="{{ old('location') }}" class="form-control" placeholder="Ciudad / Lugar">
-                    @error('location') <span class="error-message">{{ $message }}</span> @enderror
-                </div>
                 <div class="form-group col">
                     <label for="date">Fecha</label>
                     <input type="date" id="date" name="date" value="{{ old('date') }}" class="form-control">
@@ -52,7 +73,7 @@
                 </div>
                 <div class="form-group col">
                     <label for="hour">Hora</label>
-                    <input type="time" id="hour" name="hour" value="{{ old('hour') }}" class="form-control">
+                    <input type="text" id="hour" name="hour" value="{{ old('hour') }}" class="form-control">
                     @error('hour') <span class="error-message">{{ $message }}</span> @enderror
                 </div>
             </div>

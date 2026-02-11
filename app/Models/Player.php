@@ -16,4 +16,9 @@ class Player extends Model
         'age',
         'role',
     ];
+
+    public function events()
+    {
+        return $this->belongsToMany(Event::class, 'event_player')->withTimestamps();
+    }
 }

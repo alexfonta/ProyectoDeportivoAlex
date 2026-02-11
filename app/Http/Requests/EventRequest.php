@@ -16,7 +16,7 @@ class EventRequest extends FormRequest
         return [
             'name' => 'required|string|max:30|min:1',
             'description' => 'required|string',
-            'location' => 'required|string',
+            'location' => 'required|string|max:255',
             'map' => 'nullable|string',
             'date' => 'nullable|date',
             'hour' => 'required|date_format:H:i:s',
@@ -39,6 +39,7 @@ class EventRequest extends FormRequest
 
         'location.required' => 'La ubicación es obligatoria.',
         'location.string' => 'La ubicación debe ser texto.',
+        'location.max' => 'La ubicación no puede tener más de 255 caracteres.',
 
         'map.string' => 'El mapa debe ser texto.',
 

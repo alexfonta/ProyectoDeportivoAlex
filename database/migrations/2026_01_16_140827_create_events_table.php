@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('description');
-            $table->string('location');
-            $table->text('map')->nullable(true);
+            $table->text('location');
+            $table->text('map')->nullable();
             $table->date('date')->nullable(true);
             $table->time('hour');
             $table->enum('type',['official','exhibition', 'charity']);

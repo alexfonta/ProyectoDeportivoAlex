@@ -38,6 +38,14 @@
         </div>
 
         <div class="form-group">
+            <label for="map">Mapa (iframe de Google Maps):</label>
+            <textarea id="map" name="map" rows="3">{{ old('map', $event->map) }}</textarea>
+            @error('map')
+                <div class="error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
             <label for="date">Fecha:</label>
             <input type="text" id="date" name="date" value="{{ old('date', $event->date) }}" required>
             @error('date')
@@ -46,9 +54,17 @@
         </div>
 
         <div class="form-group">
-            <label for="map">Mapa:</label>
-            <input type="text" id="map" name="map" value="{{ old('map', $event->map) }}" required>
+            <label for="map">Mapa (iframe de Google Maps):</label>
+            <textarea id="map" name="map" rows="3">{{ old('map', $event->map) }}</textarea>
             @error('map')
+                <div class="error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="date">Fecha:</label>
+            <input type="text" id="date" name="date" value="{{ old('date', $event->date) }}" required>
+            @error('date')
                 <div class="error">{{ $message }}</div>
             @enderror
         </div>

@@ -23,24 +23,30 @@ class SignupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string','min:5','max:20','unique:users'],
-            'name' => ['required','string','min:2','max:255'],
-            'email' => 'email:rfc,dns',
-            'password' => ['required' , 'confirmed', Password::default()],
+            'username' => ['required', 'string', 'min:5', 'max:20', 'unique:users'],
+            'name' => ['required', 'string', 'min:2', 'max:255'],
+            'email' => ['required', 'email:rfc,dns', 'max:255', 'unique:users'],
+            'password' => ['required', 'confirmed', Password::default()],
         ];
     }
-    public function messages() {
+    public function messages(): array
+    {
         return [
             'username.required' => 'El nombre de usuario es obligatorio.',
             'username.min' => 'El nombre de usuario debe tener como mínimo 5 caracteres.',
             'username.max' => 'El nombre de usuario debe tener como máximo 20 caracteres.',
-            'username.unique' => 'El nombre de usuario ya existe en el sistema',
+            'username.unique' => 'El nombre de usuario ya existe en el sistema.',
+
             'name.required' => 'El nombre completo es obligatorio.',
-            'name.min' => 'El nombre completo debe tener como mínimo 3 caracteres',
-            'name.max' => 'El nombre completo debe tener como máximo 255 caracteres',
+            'name.min' => 'El nombre completo debe tener como mínimo 2 caracteres.',
+            'name.max' => 'El nombre completo debe tener como máximo 255 caracteres.',
+
+            'email.required' => 'El email es obligatorio.',
+            'email.email' => 'El email debe ser válido.',
+            'email.unique' => 'El email ya existe en el sistema.',
+
             'password.required' => 'La contraseña es obligatoria.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
-            'password.min' => 'La contraseña debe tener como mínimo 8 caracteres',
         ];
     }
 }

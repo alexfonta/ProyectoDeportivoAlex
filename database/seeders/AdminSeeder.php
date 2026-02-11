@@ -16,8 +16,9 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['username' => 'admin', 'email' => 'alex@admin.com'],
+            ['email' => 'alex@admin.com'],
             [
+                'username' => 'admin',
                 'name' => 'Admin User',
                 'password' => bcrypt('alexadmin'),
                 'rol' => 'admin',
